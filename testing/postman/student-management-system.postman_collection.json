@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "CampusCore Student Management System API",
+    "description": "Complete Postman collection for testing authentication, RBAC, CRUD operations, search, filtering, and security edge cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Register Student (Admin First User)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ananya Krishnan\",\n  \"registerNumber\": \"22IT104\",\n  \"email\": \"ananya@campus.edu\",\n  \"password\": \"SecurePass123\",\n  \"department\": \"IT\",\n  \"year\": 2,\n  \"phone\": \"+91 98765 43210\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Duplicate Registration (Expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ananya Duplicate\",\n  \"registerNumber\": \"22IT104\",\n  \"email\": \"ananya@campus.edu\",\n  \"password\": \"SecurePass123\",\n  \"department\": \"IT\",\n  \"year\": 2,\n  \"phone\": \"+91 98765 43210\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "4. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ananya@campus.edu\",\n  \"password\": \"SecurePass123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "5. Get Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/stats"
+      }
+    },
+    {
+      "name": "6. Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vikram Rao\",\n  \"registerNumber\": \"22CSE208\",\n  \"email\": \"vikram@campus.edu\",\n  \"department\": \"CSE\",\n  \"year\": 3,\n  \"phone\": \"+91 91234 56789\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "7. Search & Filter Students (IT + Year 2)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?search=IT&department=IT&year=2&page=1&limit=10"
+      }
+    },
+    {
+      "name": "8. SQL Injection Probe Test (Expect Safe 200 Empty)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?search=' OR '1'='1"
+      }
+    },
+    {
+      "name": "9. Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vikram Rao\",\n  \"registerNumber\": \"22CSE208\",\n  \"email\": \"vikram@campus.edu\",\n  \"department\": \"CSE\",\n  \"year\": 4,\n  \"phone\": \"+91 91234 56789\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "10. Delete Student",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "11. Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Requested-With", "value": "XMLHttpRequest" }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    },
+    {
+      "name": "12. Unauthorized Access After Logout (Expect 401)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      }
+    }
+  ]
+}

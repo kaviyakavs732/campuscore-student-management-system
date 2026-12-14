@@ -1,0 +1,6 @@
+{
+  "name": "CampusCore — Student Management System",
+  "description": "Secure, scalable Student Management System with Cloud SQL PostgreSQL, role-based access control, real-time SQL search and filtering, and REST APIs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
